@@ -1,0 +1,105 @@
+diff --git a/rethinkdc/imagenet_ipc.py b/rethinkdc/imagenet_ipc.py
+index 1b2a2d2..171407e 100644
+--- a/rethinkdc/imagenet_ipc.py
++++ b/rethinkdc/imagenet_ipc.py
+@@ -37,6 +37,7 @@ class ImageFolderIPC(ImageFolder):
+         class_to_idx: Dict[str, int],
+         extensions: Optional[Tuple[str, ...]] = None,
+         is_valid_file: Optional[Callable[[str], bool]] = None,
++    	allow_empty: bool = False,
+     ) -> List[Tuple[str, int]]:
+         """Generates a list of samples of a form (path_to_sample, class).
+ 
+@@ -147,4 +148,4 @@ class HFDatasetAdapter(Dataset):
+         if self.transform:
+             image = self.transform(image)
+ 
+-        return image, label  # Classic PyTorch format (tensor, tensor)
+\ No newline at end of file
++        return image, label  # Classic PyTorch format (tensor, tensor)
+diff --git a/rethinkdc/train_KD.py b/rethinkdc/train_KD.py
+index 767fdee..c4b5a54 100644
+--- a/rethinkdc/train_KD.py
++++ b/rethinkdc/train_KD.py
+@@ -365,25 +365,35 @@ def main():
+         return top1.avg, per_class_accuracy
+ 
+ 
+-    def save_checkpoint(state, is_best, output_dir=None,epoch=None):
+-        print('==> Do not save checkpoint to save space')
+-        return
+-        if epoch is None:
+-            path = output_dir + '/' + 'checkpoint.pth.tar'
+-        else:
+-            path = output_dir + f'/checkpoint_{epoch}.pth.tar'
+-        torch.save(state, path)
++    def save_checkpoint(state, is_best, output_dir=None, epoch=None):
++        os.makedirs(output_dir, exist_ok=True)
++        current_epoch = state['epoch']
++
++        # 每 10 epochs 儲存一次 checkpoint
++        if current_epoch % 10 == 0:
++            path = os.path.join(output_dir, 'checkpoint.pth.tar')
++            torch.save(state, path)
++            print(f'==> Saved checkpoint at epoch {current_epoch}: {path}')
+ 
++        # validation accuracy 創新高時存 best model
+         if is_best:
+-            path_best = output_dir + '/' + 'model_best.pth.tar'
+-            shutil.copyfile(path, path_best)
++            path_best = os.path.join(output_dir, 'model_best.pth.tar')
++            torch.save(state, path_best)
++            print(f'==> Saved best model: {path_best}')
+ 
+ 
+ 
+-    wandb.login(key=args.wandb_api_key)
+-    wandb.init(project=args.wandb_project, name=args.output_dir.split('/')[-1],
+-               config={"tracking": False},
+-               settings=wandb.Settings(_disable_stats=True))
++    if args.wandb_api_key:
++        wandb.login(key=args.wandb_api_key)
++        wandb.init(
++            project=args.wandb_project,
++            name=args.output_dir.split('/')[-1],
++            config={"tracking": False},
++            settings=wandb.Settings(_disable_stats=True)
++        )
++    else:
++        print("=> No W&B API key: wandb disabled")
++        wandb.init(mode="disabled")
+ 
+     print_args_rich(args)
+ 
+@@ -471,7 +481,30 @@ def main():
+                              lambda step: (1.0-step/args.epochs) if step <= args.epochs else 0, last_epoch=-1)
+ 
+ 
+-    args.best_acc1=0
++    args.best_acc1 = 0
++
++    # 如果 output_dir 有 checkpoint，自動接著訓練
++    checkpoint_path = os.path.join(args.output_dir, 'checkpoint.pth.tar')
++
++    if os.path.exists(checkpoint_path):
++        print(f'=> Loading checkpoint: {checkpoint_path}')
++
++        checkpoint = torch.load(
++            checkpoint_path,
++            map_location='cuda',
++            weights_only=False
++        )
++
++        model.load_state_dict(checkpoint['state_dict'])
++        optimizer.load_state_dict(checkpoint['optimizer'])
++        scheduler.load_state_dict(checkpoint['scheduler'])
++
++        args.start_epoch = checkpoint['epoch']
++        args.best_acc1 = checkpoint['best_acc1']
++
++        print(f'=> Resume training from epoch {args.start_epoch}')
++        print(f'=> Best Top-1 so far: {args.best_acc1}')
++
+     args.optimizer = optimizer
+     args.scheduler = scheduler
+     args.train_loader = train_loader

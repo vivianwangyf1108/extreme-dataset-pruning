@@ -1,0 +1,8 @@
+method,epoch_index,epochs_completed,top1_accuracy_percent,top5_accuracy_percent,validation_loss,top1_error_percent,top5_error_percent,validation_time_seconds,source_log
+Pure EL2N,299,300,12.042,24.164,10.586485,87.958000,75.836000,114.725908,result/el2n_ipc10_hard_bs128/el2n_ipc10_hard_bs128_full.log
+EL2N100 -> K-Means10,299,300,11.290,23.556,10.158822,88.710000,76.444000,112.223791,result/el2n_kmeans_ipc10_hard_bs128/train_full.log
+K-Means100 -> EL2N10,299,300,10.676,22.518,10.429823,89.324000,77.482000,135.199561,result/kmeans100_el2n_ipc10_hard_bs128/kmeans100_el2n_ipc10_hard_bs128_e300_full.txt
+EL2N100 -> K-Center10,299,300,9.542,20.952,10.220529,90.458000,79.048000,161.198287,result/el2n_kcenter_ipc10_hard_bs128/train_full.log
+Pure K-Means,299,300,7.418,17.218,10.227426,92.582000,82.782000,108.341579,result/pure_kmeans_ipc10_hard_bs128/pure_kmeans_ipc10_hard_bs128_e300_full.txt
+K-Center100 -> EL2N10,299,300,4.912,12.412,11.181368,95.088000,87.588000,117.851598,result/kcenter100_el2n_ipc10_hard_bs128/kcenter100_el2n_ipc10_hard_bs128_e300_full.txt
+Pure K-Center,299,300,0.960,3.386,13.628396,99.040000,96.614000,126.659358,result/pure_kcenter_ipc10_hard_bs128/pure_kcenter_ipc10_hard_bs128_e300_full.txt

@@ -1,0 +1,9 @@
+method,top1_accuracy_percent,source
+Paper EL2N,12.2,published benchmark as reported in prior research summary
+Pure EL2N,12.04,prior experiment
+Pure K-Means,7.42,prior experiment
+Pure K-Center,0.96,prior experiment
+EL2N100 -> K-Means10,11.29,prior experiment
+K-Means100 -> EL2N10,10.68,prior experiment
+EL2N100 -> K-Center10,9.54,prior experiment
+K-Center100 -> EL2N10,4.91,prior experiment

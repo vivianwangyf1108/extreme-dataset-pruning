@@ -1,0 +1,50 @@
+method,epoch_index,epochs_completed,top1_accuracy_percent,top5_accuracy_percent,validation_loss,top1_error_percent,top5_error_percent,validation_time_seconds,source_log
+Pure EL2N,0,1,0.208,1.308,7.098170,99.792000,98.692000,310.421938,result/el2n_ipc10_hard_bs128/el2n_ipc10_hard_bs128_full.log
+Pure EL2N,50,51,9.384,20.806,10.212664,90.616000,79.194000,305.444787,result/el2n_ipc10_hard_bs128/el2n_ipc10_hard_bs128_full.log
+Pure EL2N,100,101,10.194,21.878,11.062585,89.806000,78.122000,309.325318,result/el2n_ipc10_hard_bs128/el2n_ipc10_hard_bs128_full.log
+Pure EL2N,150,151,11.042,22.862,11.582659,88.958000,77.138000,311.677160,result/el2n_ipc10_hard_bs128/el2n_ipc10_hard_bs128_full.log
+Pure EL2N,200,201,11.466,23.596,10.964182,88.534000,76.404000,308.829476,result/el2n_ipc10_hard_bs128/el2n_ipc10_hard_bs128_full.log
+Pure EL2N,250,251,11.920,24.010,10.670032,88.080000,75.990000,110.902463,result/el2n_ipc10_hard_bs128/el2n_ipc10_hard_bs128_full.log
+Pure EL2N,299,300,12.042,24.164,10.586485,87.958000,75.836000,114.725908,result/el2n_ipc10_hard_bs128/el2n_ipc10_hard_bs128_full.log
+EL2N100 -> K-Means10,0,1,0.236,1.166,6.890494,99.764000,98.834000,158.827086,result/el2n_kmeans_ipc10_hard_bs128/train_full.log
+EL2N100 -> K-Means10,50,51,9.436,21.386,9.416880,90.564000,78.614000,119.472954,result/el2n_kmeans_ipc10_hard_bs128/train_full.log
+EL2N100 -> K-Means10,100,101,10.020,22.180,10.409043,89.980000,77.820000,135.519038,result/el2n_kmeans_ipc10_hard_bs128/train_full.log
+EL2N100 -> K-Means10,150,151,10.786,23.010,10.758063,89.214000,76.990000,134.272843,result/el2n_kmeans_ipc10_hard_bs128/train_full.log
+EL2N100 -> K-Means10,200,201,10.652,22.966,10.646444,89.348000,77.034000,112.889514,result/el2n_kmeans_ipc10_hard_bs128/train_full.log
+EL2N100 -> K-Means10,250,251,11.192,23.324,10.304713,88.808000,76.676000,112.801848,result/el2n_kmeans_ipc10_hard_bs128/train_full.log
+EL2N100 -> K-Means10,299,300,11.290,23.556,10.158822,88.710000,76.444000,112.223791,result/el2n_kmeans_ipc10_hard_bs128/train_full.log
+K-Means100 -> EL2N10,0,1,0.286,1.386,6.989097,99.714000,98.614000,120.494908,result/kmeans100_el2n_ipc10_hard_bs128/kmeans100_el2n_ipc10_hard_bs128_e300_full.txt
+K-Means100 -> EL2N10,50,51,8.390,19.430,9.867924,91.610000,80.570000,129.527482,result/kmeans100_el2n_ipc10_hard_bs128/kmeans100_el2n_ipc10_hard_bs128_e300_full.txt
+K-Means100 -> EL2N10,100,101,9.456,21.202,10.954871,90.544000,78.798000,116.578650,result/kmeans100_el2n_ipc10_hard_bs128/kmeans100_el2n_ipc10_hard_bs128_e300_full.txt
+K-Means100 -> EL2N10,150,151,9.998,21.584,11.108083,90.002000,78.416000,141.907884,result/kmeans100_el2n_ipc10_hard_bs128/kmeans100_el2n_ipc10_hard_bs128_e300_full.txt
+K-Means100 -> EL2N10,200,201,10.396,22.132,10.782638,89.604000,77.868000,120.799958,result/kmeans100_el2n_ipc10_hard_bs128/kmeans100_el2n_ipc10_hard_bs128_e300_full.txt
+K-Means100 -> EL2N10,250,251,10.550,22.534,10.390885,89.450000,77.466000,142.214736,result/kmeans100_el2n_ipc10_hard_bs128/kmeans100_el2n_ipc10_hard_bs128_e300_full.txt
+K-Means100 -> EL2N10,299,300,10.676,22.518,10.429823,89.324000,77.482000,135.199561,result/kmeans100_el2n_ipc10_hard_bs128/kmeans100_el2n_ipc10_hard_bs128_e300_full.txt
+EL2N100 -> K-Center10,0,1,0.190,0.674,8.856203,99.810000,99.326000,107.882092,result/el2n_kcenter_ipc10_hard_bs128/train_full.log
+EL2N100 -> K-Center10,50,51,7.414,18.124,9.264563,92.586000,81.876000,121.191916,result/el2n_kcenter_ipc10_hard_bs128/train_full.log
+EL2N100 -> K-Center10,100,101,8.878,19.822,10.269764,91.122000,80.178000,111.684716,result/el2n_kcenter_ipc10_hard_bs128/train_full.log
+EL2N100 -> K-Center10,150,151,8.900,19.764,10.637425,91.100000,80.236000,114.836784,result/el2n_kcenter_ipc10_hard_bs128/train_full.log
+EL2N100 -> K-Center10,200,201,9.242,20.580,10.543742,90.758000,79.420000,103.868109,result/el2n_kcenter_ipc10_hard_bs128/train_full.log
+EL2N100 -> K-Center10,250,251,9.502,20.828,10.245016,90.498000,79.172000,151.151970,result/el2n_kcenter_ipc10_hard_bs128/train_full.log
+EL2N100 -> K-Center10,299,300,9.542,20.952,10.220529,90.458000,79.048000,161.198287,result/el2n_kcenter_ipc10_hard_bs128/train_full.log
+Pure K-Means,0,1,0.196,0.920,6.926034,99.804000,99.080000,131.208622,result/pure_kmeans_ipc10_hard_bs128/pure_kmeans_ipc10_hard_bs128_e300_full.txt
+Pure K-Means,50,51,6.458,16.216,9.186088,93.542000,83.784000,131.303878,result/pure_kmeans_ipc10_hard_bs128/pure_kmeans_ipc10_hard_bs128_e300_full.txt
+Pure K-Means,100,101,6.868,16.678,10.427784,93.132000,83.322000,152.290470,result/pure_kmeans_ipc10_hard_bs128/pure_kmeans_ipc10_hard_bs128_e300_full.txt
+Pure K-Means,150,151,6.856,16.824,10.825500,93.144000,83.176000,145.035697,result/pure_kmeans_ipc10_hard_bs128/pure_kmeans_ipc10_hard_bs128_e300_full.txt
+Pure K-Means,200,201,7.240,17.100,10.550874,92.760000,82.900000,111.552943,result/pure_kmeans_ipc10_hard_bs128/pure_kmeans_ipc10_hard_bs128_e300_full.txt
+Pure K-Means,250,251,7.364,17.242,10.261296,92.636000,82.758000,107.546859,result/pure_kmeans_ipc10_hard_bs128/pure_kmeans_ipc10_hard_bs128_e300_full.txt
+Pure K-Means,299,300,7.418,17.218,10.227426,92.582000,82.782000,108.341579,result/pure_kmeans_ipc10_hard_bs128/pure_kmeans_ipc10_hard_bs128_e300_full.txt
+K-Center100 -> EL2N10,0,1,0.184,0.812,6.924333,99.816000,99.188000,132.410344,result/kcenter100_el2n_ipc10_hard_bs128/kcenter100_el2n_ipc10_hard_bs128_e300_full.txt
+K-Center100 -> EL2N10,50,51,3.916,11.252,9.326132,96.084000,88.748000,125.337215,result/kcenter100_el2n_ipc10_hard_bs128/kcenter100_el2n_ipc10_hard_bs128_e300_full.txt
+K-Center100 -> EL2N10,100,101,4.468,11.474,11.434202,95.532000,88.526000,118.043757,result/kcenter100_el2n_ipc10_hard_bs128/kcenter100_el2n_ipc10_hard_bs128_e300_full.txt
+K-Center100 -> EL2N10,150,151,4.368,11.636,11.710456,95.632000,88.364000,116.871475,result/kcenter100_el2n_ipc10_hard_bs128/kcenter100_el2n_ipc10_hard_bs128_e300_full.txt
+K-Center100 -> EL2N10,200,201,4.606,11.986,11.631070,95.394000,88.014000,118.989110,result/kcenter100_el2n_ipc10_hard_bs128/kcenter100_el2n_ipc10_hard_bs128_e300_full.txt
+K-Center100 -> EL2N10,250,251,4.912,12.368,11.299278,95.088000,87.632000,136.016761,result/kcenter100_el2n_ipc10_hard_bs128/kcenter100_el2n_ipc10_hard_bs128_e300_full.txt
+K-Center100 -> EL2N10,299,300,4.912,12.412,11.181368,95.088000,87.588000,117.851598,result/kcenter100_el2n_ipc10_hard_bs128/kcenter100_el2n_ipc10_hard_bs128_e300_full.txt
+Pure K-Center,0,1,0.188,0.638,7.051906,99.812000,99.362000,115.332346,result/pure_kcenter_ipc10_hard_bs128/pure_kcenter_ipc10_hard_bs128_e300_full.txt
+Pure K-Center,50,51,0.730,2.784,10.406188,99.270000,97.216000,132.874728,result/pure_kcenter_ipc10_hard_bs128/pure_kcenter_ipc10_hard_bs128_e300_full.txt
+Pure K-Center,100,101,0.792,3.174,13.199088,99.208000,96.826000,125.203656,result/pure_kcenter_ipc10_hard_bs128/pure_kcenter_ipc10_hard_bs128_e300_full.txt
+Pure K-Center,150,151,0.864,3.192,13.629235,99.136000,96.808000,138.202635,result/pure_kcenter_ipc10_hard_bs128/pure_kcenter_ipc10_hard_bs128_e300_full.txt
+Pure K-Center,200,201,0.890,3.278,13.958724,99.110000,96.722000,162.349749,result/pure_kcenter_ipc10_hard_bs128/pure_kcenter_ipc10_hard_bs128_e300_full.txt
+Pure K-Center,250,251,0.952,3.356,13.663056,99.048000,96.644000,122.764533,result/pure_kcenter_ipc10_hard_bs128/pure_kcenter_ipc10_hard_bs128_e300_full.txt
+Pure K-Center,299,300,0.960,3.386,13.628396,99.040000,96.614000,126.659358,result/pure_kcenter_ipc10_hard_bs128/pure_kcenter_ipc10_hard_bs128_e300_full.txt
