@@ -4,7 +4,7 @@
 
 This project investigates how sample easiness and feature-space representativeness interact under extreme data budgets. It studies whether the order of selection changes classification accuracy when the number of images per class (IPC) is fixed.
 
-> Private review draft. Preliminary research results and code are included for review only; public release requires approval.
+> Ongoing research project. Preliminary research results and code are presented for research documentation; public release requires approval.
 
 ## Research question
 
@@ -31,13 +31,13 @@ The scripts use pretrained ResNet-18 features (512 dimensions, L2-normalized). I
 | K-Center100 → EL2N10 | 4.912% | 12.412% |
 | Pure K-Center | 0.960% | 3.386% |
 
-The prior research summary cites a paper EL2N benchmark of 12.20% Top-1 (external reference, not independently verified here).
+The previous experimental records cites a paper EL2N benchmark of 12.20% Top-1 (external reference, not independently verified here).
 
 ![IPC10 Top-1 comparison](figures/ipc10_top1.png)
 
 ![IPC10 validation history](figures/ipc10_validation.png)
 
-Historical experiment settings confirmed in the logs: ImageNet-1K, ResNet-18, hard labels, AdamW (initial learning rate 0.001, weight decay 0.01), cosine learning rate, batch size 128, 300 epochs, IPC10. The seven final validation results are extracted from the original logs at epoch index 299 (300 completed epochs); Top-1 agrees with the prior research summary to its reported rounding. The Pure EL2N baseline used the upstream Hugging Face IPC10 subset and resumed from Colab in WSL. The remaining methods used local subsets. The results suggest that easiness may be particularly important at IPC10; they do not establish a general advantage at other budgets. Full data integrity and class mapping were not independently audited, and no repeated-seed variance or new training run is reported. See [results provenance](results/README.md).
+Historical experiment settings confirmed in the logs: ImageNet-1K, ResNet-18, hard labels, AdamW (initial learning rate 0.001, weight decay 0.01), cosine learning rate, batch size 128, 300 epochs, IPC10. The seven final validation results are extracted from the original logs at epoch index 299 (300 completed epochs); Top-1 agrees with the previous experimental records to its reported rounding. The Pure EL2N baseline used the upstream Hugging Face IPC10 subset and resumed from Colab in WSL. The remaining methods used local subsets. The results suggest that easiness may be particularly important at IPC10; they do not establish a general advantage at other budgets. Full data integrity and class mapping were not independently audited, and no repeated-seed variance or new training run is reported. See [results provenance](results/README.md).
 
 ## Repository layout
 
@@ -76,4 +76,4 @@ The scripts assume the original ImageNet class/index ordering and expected score
 
 ## Research contribution and future work
 
-The applicant's research role includes literature review, method reproduction, experimental design, implementation and analysis under faculty supervision. This work builds on the cited upstream benchmark, not a new implementation of the entire framework. Future work includes IPC50/100, candidate-pool size and coverage analysis, and adaptive class-wise budgets.
+My research contributions include literature review, method reproduction, experimental design, implementation and analysis under faculty supervision. This work builds on the cited upstream benchmark, not a new implementation of the entire framework. Future work includes IPC50/100, candidate-pool size and coverage analysis, and adaptive class-wise budgets.
